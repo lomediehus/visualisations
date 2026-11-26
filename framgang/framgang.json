@@ -1909,7 +1909,7 @@
   },
   {
     "rubrik":"Ella lurades på fast jobb – fick 100 000 i ersättning: ”Ett slags erkännande”",
-    "kortrubrik":null,
+    "kortrubrik":"Lurades på jobb – fick 100 000 kr",
     "kategori":"trygghet",
     "kategori_detaljerad":"anställning",
     "lat":59.2094,
@@ -1924,11 +1924,23 @@
     "kortrubrik":"Lyckad kamp mot kalla bussar",
     "kategori":"arbetsvillkor",
     "kategori_detaljerad":"arbetsmiljö",
-    "lat":62.65,
+    "lat":62.7,
     "long":17.583,
     "url":"https:\/\/arbetet.se\/2026\/11\/25\/efter-ar-av-kamp-mot-iskalla-bussar-nu-hoppas-forarna-slippa-frysa-i-vinter\/",
     "bildurl":"https:\/\/media.arto.se\/app\/uploads\/sites\/10\/2025\/11\/03125030\/buss-sundsvall.jpg?auto=format&crop=auto&facepad=10&fit=crop&q=50&w=1800&h=1012",
     "datum":"2026\/11\/25",
     "ort":"Sundsvall"
+  },
+  {
+    "rubrik":"Snor och färg på kläderna – här får förskolepersonal arbetskläder inomhus",
+    "kortrubrik":"De slipper snor på sina privata kläder",
+    "kategori":"arbetskläder",
+    "kategori_detaljerad":"arbetskläder",
+    "lat":64.752,
+    "long":20.971,
+    "url":"https:\/\/arbetet.se\/2026\/11\/26\/snor-och-farg-pa-kladerna-har-far-forskolepersonal-arbetsklader-inomhus\/",
+    "bildurl":"https:\/\/media.arto.se\/app\/uploads\/sites\/10\/2026\/11\/25134156\/christina-troja.jpg?auto=format&crop=focalpoint&fit=crop&q=50&w=1800&h=1012&fp-x=0.17&fp-y=0.34",
+    "datum":"2026\/11\/26",
+    "ort":"Skellefteå"
   }
 ]
