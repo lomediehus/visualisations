@@ -61,15 +61,27 @@ body::-webkit-scrollbar{
 
 .modefield {
   display: inline-block;
-  padding: 2px;
+  padding: 4px 6px 4px 6px;
+  text-align: center;
 }
 
-.modebutton:hover, .modebutton:active {
-  color: #74b2b2;
+/* .modebutton {
+  display: block;
+  text-align: center;
+} */
+
+.modebutton:hover {
+  /* color: #74b2b2; */
   cursor: pointer;
 }
+
+.modebutton:active {
+  color:black;
+}
+
+
 .hscrollbutton {
-  padding-right: 10px;
+  /* padding-right: 10px; */
   font-weight: bold;
 }
 
@@ -164,6 +176,10 @@ h3 .fetRubrik {
 }
 
 .helgknappar {
+  /* display:flex;
+  justify-content: center;
+  flex-direction: row;
+  align-items: flex-start; */
   border-radius: 5px;
   margin: 5px 2px 5px 2px;
   background-color: #dcebe5;

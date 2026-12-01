@@ -166,9 +166,9 @@ function doStuff() {
   //Variable for current date
   var date = new Date();
   //variables for set dates
-  var juldatum = new Date("November 26 2025")
-  var nyarsdatum = new Date("December 27 2025");
-  var trettonhelgsdatum = new Date("January 2 2026");
+  var juldatum = new Date("November 26 2026")
+  var nyarsdatum = new Date("December 27 2026");
+  var trettonhelgsdatum = new Date("January 2 2027");
   var paskdatum = new Date("February 21 2026");
   var pingstdatum = new Date("April 22 2023");
 
@@ -179,14 +179,14 @@ function doStuff() {
 
   //handling dates:
   //Check if current date is after jul;
-  if (date.getTime() > juldatum.getTime()) {
+  if (date.getTime() > nyarsdatum.getTime()) {
 
 
     //if current date is also after nyar
-    if (date.getTime() > midsommardatum.getTime()) {
-      document.getElementById("helgbild").src = 'midsommar.svg';
-      goActive(helgknapp6);
-      helgnr = "6";
+    if (date.getTime() > trettonhelgsdatum.getTime()) {
+      document.getElementById("helgbild").src = 'trettonhelg.svg';
+      goActive(helgknapp3);
+      helgnr = "3";
     }
     else {
       document.getElementById("helgbild").src = 'nyar.svg';
