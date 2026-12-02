@@ -20,6 +20,8 @@ body::-webkit-scrollbar{
 #fixit {
   position: fixed;
   display: block;
+
+
   top: 0px;
   left: 16.67%;
   width: 100%;
@@ -29,9 +31,14 @@ body::-webkit-scrollbar{
 }
 
 #helgbild {
-  position: fixed;
+  /* position: fixed; */
+  position: absolute;
+  width: 50%;
+  top: 0px;
+  right: 0px;
   pointer-events: none;
-  opacity: 0.6;
+  /* opacity: 0.6; */
+  z-index: 100;
 }
 
 
@@ -60,7 +67,9 @@ body::-webkit-scrollbar{
 }
 
 .modefield {
-  display: inline-block;
+  /* display: inline-block; */
+
+
   padding: 4px 6px 4px 6px;
   text-align: center;
 }
@@ -162,6 +171,9 @@ h3 .fetRubrik {
 
 #header {
   position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, max-content);
+  gap: 10px;
   width: 100%;
   background-attachment: fixed;
   background-position: 0px 50px;
@@ -169,10 +181,12 @@ h3 .fetRubrik {
 }
 
 .helg-wrapper {
-  display: inline-block;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: start;
   padding-bottom: 10px;
   background-color: #fcfaf5;
-  width: 100%;
+  /* width: 100%; */
 }
 
 .helgknappar {
@@ -194,10 +208,10 @@ h3 .fetRubrik {
     flex: 0 0 auto;
 }
 
-#modefieldRight {
+/* #modefieldRight {
   position: absolute;
   right: 4px;
-}
+} */
 
 #sokYrkeWrapper {
   display: block;
@@ -369,13 +383,28 @@ h4.underline {
     height: 70vh; /* 80% of the viewport height */
   }
 
+  .helg-wrapper {
+    display: grid;
+    grid-template-columns: repeat(3, min-content);
+    gap: 3px;
+    width: fit-content;
+  }
 
 
-  @media only screen and (max-width: 380px){
+  @media only screen and (max-width: 500px){
 
     #helgbild {
+      width: 80%;
       top: 0px;
-      z-index: 10;
+      z-index: 110;
+    }
+
+  }
+
+   @media only screen and (max-width: 340px){
+
+    #helgbild {
+     display: none;
     }
 
   }
