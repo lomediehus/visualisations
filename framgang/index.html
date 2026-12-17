@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
   <title>Framgångskartan</title>
   <link rel="stylesheet" href="framgang.css" type="text/css">
-  <link rel="stylesheet" type="text/css" href="../iframe-helper/ka.css">
+  <!-- <link rel="stylesheet" type="text/css" href="../iframe-helper/ka.css"> -->
+    <link rel="stylesheet" href="../arbetet_assets/stylesheets/arbetet.css" type="text/css">
   <link rel="shortcut icon" type="image/x-icon" href="../ka_assets/favicon.ico">
 
 <script src="d3.v5.min.js"></script>
@@ -14,9 +15,22 @@
 
 </head>
 
-<body>
+<body class="Body">
 
-  <div id="content">
+  <!-- Bannerkod, div id banner -->
+  <div class="banner" id="banner">
+      <div class="bannertext" id="bannertext1">
+        <h3 class="BodyImage-caption" id="#senaste">Senaste:</h3>
+      </div>
+      
+      <div class="news BodyImage-caption">
+        <div class="box BodyImage-caption" id="box1">text1</div>
+        <div class="box BodyImage-caption" id="box2">text2</div>
+        <div class="box BodyImage-caption " id="box3">text3</div>
+      </div>
+  </div>
+
+  <div id="content" class="BodyImage-caption">
 
   <div id="loadercontainer">
     
@@ -27,6 +41,11 @@
     <div id="hjultext">    <h3>Snurra hjulet!</h3>
     <p class="u-textMeta">Klicka för att slumpa fram en framgång!</p></div>
 
+  </div>
+
+  <div id="valj_ar">
+    <p id="toggle_ar_text">Nu visas år 2026.</p>  
+      <button id="toggle_ar" class="checkbox BodyImage-caption" name="toggle_ar" value="2026">Visa alla år</button>
   </div>
 
   <div id="vinjett">
@@ -52,29 +71,29 @@
   <div id="radiobuttons" class="u-textMeta" style="display:none;">
     <p class="u-textMeta" >Välj ämne här:</p>
     <form class="kategori">
-      <input type="radio" id="kat7"class="checkbox" name="kategorier" value="minutstyrning">
-      <label for="kat7" class="pink">Minutstyrning</label><br>
+      <input type="radio" id="kat1"class="checkbox" name="kategorier" value="minutstyrning">
+      <label for="kat1" class="pink">Minutstyrning</label><br>
 
-      <input type="radio" id="kat4"class="checkbox" name="kategorier" value="arbetsvillkor">
-      <label for="kat4" class="darkgreen">Arbetsvillkor</label><br>  
+      <input type="radio" id="kat2"class="checkbox" name="kategorier" value="arbetsvillkor">
+      <label for="kat2" class="darkgreen">Arbetsvillkor</label><br>  
 
-      <input type="radio" id="kat1"class="checkbox" name="kategorier" value="arbetskläder">
-      <label for="kat1" class="blue">Arbetskläder</label><br>
+      <input type="radio" id="kat3"class="checkbox" name="kategorier" value="arbetskläder">
+      <label for="kat3" class="blue">Arbetskläder</label><br>
 
-      <input type="radio" id="kat10"class="checkbox" name="kategorier" value="utbildning">
-      <label for="kat10" class="orange">Utbildning</label><br>
+      <input type="radio" id="kat4"class="checkbox" name="kategorier" value="utbildning">
+      <label for="kat4" class="orange">Utbildning</label><br>
 
       <input type="radio" id="kat5"class="checkbox" name="kategorier" value="dygnsvila">
       <label for="kat5" class="lila">Dygnsvila</label><br>  
       
-      <input type="radio" id="kat3"class="checkbox" name="kategorier" value="arbetstid">
-      <label for="kat3" class="green">Arbetstid</label><br>
+      <input type="radio" id="kat6"class="checkbox" name="kategorier" value="arbetstid">
+      <label for="kat6" class="green">Arbetstid</label><br>
       
-      <input type="radio" id="kat6"class="checkbox" name="kategorier" value="lön">
-      <label for="kat6" class="turkos">Lön</label><br>  
+      <input type="radio" id="kat7"class="checkbox" name="kategorier" value="lön">
+      <label for="kat7" class="turkos">Lön</label><br>  
 
       <input type="radio" id="kat8"class="checkbox" name="kategorier" value="trygghet">
-      <label for="kat8" class="gra">Trygghet</label><br>  
+      <label for="kat8" class="gray">Trygghet</label><br>  
 
       <input type="radio" id="allaKategorier"class="checkbox" name="kategorier" value="alla">
       <label for="allaKategorier" class="red inactive">Se alla</label><br><br>
@@ -86,14 +105,9 @@
 
 
 
-
-
-
-
-  <script src="../iframe-helper/iframe-helper.js"></script>
-
-
-  <script type="text/javascript" src="framgang.js"></script>
+ <script src="../iframe-helper/iframe-helper.js"></script>
+ <script type="text/javascript" src="framgang.js"></script>
+ <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 
 
 </body>

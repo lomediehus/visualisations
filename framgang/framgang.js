@@ -8,12 +8,18 @@ if (host.includes("github")) {
   c("Jag hittade den! Den var på github!")
 }
 
+let date = new Date("2026-01-01");
 
 var cirkeldata;
 // var loader = document.getElementById("loader");
+let showAllYears = false;
+let currentResult = [];
+var svg;
+var projection;
+var radius;
 
 //Create a tooltip, hidden at the start
-var tooltip = d3.select("body").append("div").attr("class","tooltip u-textMeta");
+var tooltip = d3.select("body").append("div").attr("class","tooltip BodyImage-caption");
 
 //Show tooltip
 function showTooltip(d) {
@@ -35,6 +41,75 @@ function hideTooltip() {
   tooltip.style("display","none");
 }
 
+function checkDatesCategories(item){
+  let date;
+    if (showAllYears) {
+    // Show 2024-2026
+    date = new Date("2024-01-01");
+  } else {
+    // Show only 2026
+    date = new Date("2026-01-01");
+  }
+  const category = null;
+  const dateMatches = date ? item.datum > date : true;
+  const categoryMatches = category ? item.kategori === category : true;  
+  return dateMatches && categoryMatches;
+}
+
+function updateCircles(newData) {
+  d3.selectAll("circle").remove();
+  
+  svg
+    .selectAll("myCircles")
+    .data(newData)
+    .enter()
+    .append("circle")
+    .attr("cx", function(d){ return projection([d.long, d.lat])[0] })
+    .attr("cy", function(d){ return projection([d.long, d.lat])[1] })
+    .attr("r", radius)
+    .attr("class", function(d){
+      switch (d.kategori) {
+        case "arbetskläder":
+          return "cirkel blue";
+        case "arbetsskor":
+          return "cirkel blue";
+        case "arbetstid":
+          return "cirkel green";
+        case "dygnsvila":
+          return "cirkel lila";
+        case "schema":
+          return "cirkel pink";
+        case "minutstyrning":
+          return "cirkel pink";
+        case "utbildning":
+          return "cirkel orange";
+        case "yrkesbevis":
+          return "cirkel orange";
+        case "språkproblem":
+          return "cirkel darkgreen";
+        case "arbetsvillkor":
+          return "cirkel darkgreen";
+        case "lön":
+          return "cirkel turkos";
+        case "trygghet":
+          return "cirkel gray";
+        default:
+          return "cirkel";
+      }
+    })
+    .attr("stroke", "#ffffff")
+    .attr("stroke-width", 0.5)
+    .on("click", function(d,i) {
+      clicked(d,i, d3.event)
+    })
+    .on("mouseover", function(d) {
+      showTooltip(d)
+    })
+    .on("mouseout", function(d) {
+      hideTooltip()
+    });
+}
+
 function close(){
   kartpopup.style.display = "none";
   overlay.style.display = "none";
@@ -51,7 +126,8 @@ function close(){
     })
 }
   
-function clicked(d,i) {
+function clicked(d,i, event = d3.event) {
+  
   // var clickedCirle = d3.select(this).select("cirlce");
   // clickedCirle.style.fill = "red";
 
@@ -67,7 +143,7 @@ function clicked(d,i) {
   
   //maxY is related to the svg height. y is first declared as the vertical position of the clicked point, then changed to the lowest value of maxY and the clickpoint.
   let maxY = svgHeight - 300;
-  let y = d3.event.pageY;
+  let y = event.pageY;
   y = Math.min(y, maxY);
 
   kartpopup.style.left = x + "px";
@@ -105,26 +181,24 @@ function clicked(d,i) {
   }
 
 document.addEventListener("DOMContentLoaded", function() {
-
-
     var w = 264;
-    var h = 450;
-    var svg = d3.select('div#kartdiv').append('svg').attr("preserveAspectRatio", "xMinYMin meet").attr("id","svgel").attr("viewBox", "0 0 " + w + " " + h).classed("svg-content", true);
-    var projection = d3.geoConicEqualArea()
+    var h = 470;
+    svg = d3.select('div#kartdiv').append('svg').attr("preserveAspectRatio", "xMinYMin meet").attr("id","svgel").attr("viewBox", "0 0 " + w + " " + h).classed("svg-content", true);
+    projection = d3.geoConicEqualArea()
         .scale(1800)
         .center([16.382656313727672,62.34103687152436]) //projection center
         .parallels([55.327583999999995,69.059967]) //parallels for conic projection
         .rotate([343.6173436862723]) //rotation for conic projection
-        .translate([w*1.24, h/2.4]) //translate to center the map in view;
-
+        // .translate([w*1.245, h/2.4]) //translate to center the map in view;
+        //Bannerkod: Nedan vertikala placering är justerad för att passa bannern
+        .translate([w*1.245, h/2.4]) //translate to center the map in view;
     var bana = d3.geoPath().projection(projection);
     var map = d3.json("sverige.geojson");
     var windowWidth = window.innerWidth;
     //circle radius should be a bit bigger on small screens (since you use small screens with your fat fingers)
-    var radius = windowWidth > 500 ? 5 : 7;
+    radius = windowWidth > 500 ? 5 : 7;
 
     Promise.all([map]).then(function(values) {
-
         svg.selectAll("path")
             .data(values[0].features)
             .enter()
@@ -138,11 +212,11 @@ document.addEventListener("DOMContentLoaded", function() {
         var datafile = d3.json("framgang.json");
 
         // var datafile = d3.json("framgang.json?t=" + new Date().getTime());
-        Promise.all([datafile]).then(function(values) {
-            cirkeldata = values[0];
-
-          
-             cirkeldata.forEach(function(d) {
+        function cirklarna(){
+          c("kör cirklarna")
+          Promise.all([datafile]).then(function(values) {
+            cirkeldata = values[0];          
+            cirkeldata.forEach(function(d) {
                 d.long = +d.long;
                 d.lat = +d.lat;
                 d.datum = new Date(d.datum);
@@ -151,34 +225,67 @@ document.addEventListener("DOMContentLoaded", function() {
 
             //the datafile items that match the date criteria in function checkDates
             const result = cirkeldata.filter(checkDatesCategories);
+            currentResult = result;
 
-            //Checks if the the date is lower the the date in 'const date'. Change the value of the constant manually to choose which items are shown in the visualization.
-            function checkDatesCategories(item){
-            //  item.datum = new Date(Date.parse(item.datum))  
+            // Bannerkod: Banner animation
 
-              // Set the date from which you want the items shown. 
-              // Set the date like this: 
-              // const date = new Date("2023-01-01");
-              // If you don't want to filter by dates, set the value to "null
-              const date = new Date("2023-06-30");
-              // const date = new Date("2026-01-01");
+            // Function to get the three items with the latest dates
+            function getLatestThreeItems(data) {
+              // Make sure all items have proper Date objects
+              const dataWithDates = data.map(item => ({
+                ...item,
+                datum: new Date(Date.parse(item.datum))
+              }));
+              
+              // Sort by date in descending order (latest first)
+              const sortedByDate = dataWithDates.sort((a, b) => b.datum - a.datum);
+              
+              // Return the first three items (latest dates)
+              return sortedByDate.slice(0, 3);
+            }
+                        
+            // Example usage:
+            const latestThree = getLatestThreeItems(cirkeldata);
+            c("Latest three items:", latestThree);
 
 
-              //Set the category you want to show, like this: 
-              // const category = 'arbetstid'
-              // If you don't want to filter by category, set the value to 'null'
-              const category = null;
+            // Animation thingies for the banner
+            const boxes = gsap.utils.toArray(".box");
 
-              //Checks if there is a valid date. Returns true if date/category is 'null', meaning it will not filter out any dates/categories.
-              const dateMatches = date ? item.datum > date : true;
-              const categoryMatches = category ? item.kategori === category : true;
+            boxes.forEach((box, index) => {
+              c(latestThree[index]);
+              c(`Box ${index + 1} text:`, box.textContent);
+              box.textContent = latestThree[index] ? latestThree[index].kortrubrik : `text${index + 1}`;
+              box.addEventListener("click", event => {
+                clicked(latestThree[index], index, event);
+              });
+            })
 
+            if (boxes.length) {
+              const centerX = (box) => (window.innerWidth - box.offsetWidth) / 2;
+              const startX = () => window.innerWidth + 40;
+              const exitX = (box) => -box.offsetWidth - 40;
+              const tl = gsap.timeline({ repeat: -1 });
 
+              // Ensure all boxes start outside the viewport on the right.
+              gsap.set(boxes, { x: startX(), autoAlpha: 1 });
 
-              // return item.datum > date && item.kategori == category
-              return dateMatches && categoryMatches;
-             }
-            
+              boxes.forEach((box) => {
+                tl.set(box, { x: startX() })
+                  .to(box, {
+                    x: centerX(box),
+                    duration: 1,
+                    ease: "power2.out"
+                  })
+                  .to(box, { duration: 0.7 })
+                  .to(box, {
+                    x: exitX(box),
+                    duration: 1,
+                    ease: "power2.in"
+                  });
+              });
+            }
+
             //get img urls to preload them
             const imageUrls = [];      
             result.forEach(function(item) {        
@@ -239,6 +346,8 @@ document.addEventListener("DOMContentLoaded", function() {
                   return "cirkel darkgreen";
                 case "lön":
                   return "cirkel turkos";
+                case "trygghet":
+                  return "cirkel gray";
                 default:
                   return "cirkel";
               }
@@ -247,7 +356,9 @@ document.addEventListener("DOMContentLoaded", function() {
             .attr("stroke", "#ffffff")
             .attr("stroke-width", 0.5)
             // .attr("class", "cirkel")
-            .on("click",clicked)
+            .on("click", function(d,i) {
+              clicked(d,i, d3.event)
+            })
             .on("mouseover", function(d) {
               showTooltip(d)
               })
@@ -295,7 +406,29 @@ document.addEventListener("DOMContentLoaded", function() {
                   this.style.visibility = "hidden";
                 }
               })
-
+              
+              // Handle toggle_ar button click
+              if (this.id === 'toggle_ar') {
+                showAllYears = !showAllYears;
+                c("toggled showAllYears to:", showAllYears);
+                c("cirkeldata length:", cirkeldata.length);
+                const newResult = cirkeldata.filter(checkDatesCategories);
+                c("newResult length:", newResult.length);
+                currentResult = newResult;
+                updateCircles(newResult);
+                
+                // Update text above button
+                const toggleArText = document.getElementById('toggle_ar_text');
+                // Update button text
+                const toggleArButton = document.getElementById('toggle_ar');
+                if (showAllYears) {
+                  toggleArText.textContent = "Nu visas alla år.";
+                  toggleArButton.textContent = "Visa 2026";
+                } else {
+                  toggleArText.textContent = "Nu visas år 2026.";
+                  toggleArButton.textContent = "Visa alla år";
+                }
+              }
             })
 
             d3.select("#hjulimg").on("click", function() {
@@ -323,7 +456,7 @@ document.addEventListener("DOMContentLoaded", function() {
             }, 1800);
 
 
-          function clickedSpinner(d,i) {
+            function clickedSpinner(d,i) {
          
             //manuell position eftersom jag inte kan få klick-position in i timer-funktionen
             var x = 10;
@@ -359,12 +492,13 @@ document.addEventListener("DOMContentLoaded", function() {
               closex.addEventListener("click", function() {
                 close()
               })
-
             }
+
               
             }); 
 
       })
+        }
      
       informHeight();
       // Show and position the radiobuttons only after kartdiv has a non-zero height
@@ -382,10 +516,16 @@ document.addEventListener("DOMContentLoaded", function() {
           informHeight();
         }, 500); // Delay in milliseconds
       }
+      
+      cirklarna();
 });
 
-    
 });
+
+const arsknapp = document.getElementById('toggle_ar');
+const toggleArText = document.getElementById('toggle_ar_text');
+
+
 
 const body = document.querySelector('body');
   // Ensure #kartdiv always matches the SVG's height, even if SVG is absolutely positioned
